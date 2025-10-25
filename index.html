@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartão de Treinamentos - Marcelo Santos Gonçalves</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .card { 
+            background: white; 
+            width: 100%;
+            max-width: 900px; 
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            overflow: hidden; }
+
+        .header {
+            background: linear-gradient(135deg, #1e5631 0%, #2d7a45 100%);
+            padding: 30px 20px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .logo {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .logo img {
+            width: 85%;
+            height: 85%;
+            object-fit: contain;
+        }
+
+        .photo {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 4px solid white;
+            margin: 0 auto 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            background: #f0f0f0;
+        }
+
+        .photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 13px;
+            margin-bottom: 3px;
+        }
+
+        .header .cargo {
+            color: #ffeb3b;
+            font-weight: bold;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .documents-section {
+            padding: 20px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #1e5631;
+            margin-bottom: 12px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .doc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .doc-item {
+            background: white;
+            padding: 12px;
+            border-radius: 10px;
+            border-left: 4px solid #2d7a45;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .doc-item .doc-name {
+            font-weight: bold;
+            font-size: 12px;
+            color: #1e5631;
+            margin-bottom: 4px;
+        }
+
+        .doc-item .doc-validity {
+            font-size: 10px;
+            color: #666;
+        }
+
+        .trainings-section {
+            padding: 20px;
+        }
+
+        .training-item {
+            background: white;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            border-left: 4px solid #2d7a45;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .training-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        .training-item .training-name {
+            font-weight: bold;
+            font-size: 13px;
+            color: #1e5631;
+            margin-bottom: 4px;
+        }
+
+        .training-item .training-details {
+            font-size: 11px;
+            color: #666;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .training-item .hours {
+            background: #e8f5e9;
+            color: #2d7a45;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 15px;
+            text-align: center;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .footer p {
+            font-size: 10px;
+            color: #999;
+            margin-bottom: 5px;
+        }
+
+        .qr-placeholder {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            margin: 10px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: #999;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .card {
+                box-shadow: none;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="header">
+            <div class="logo">
+                <img src="BRASIL_LIFT_BRANCO-removebg-preview.png" alt="Brasil Lift Logo" onerror="this.parentElement.innerHTML='<div style=\'color:#2d7a45;font-weight:bold;font-size:14px;\'>BRASIL<br>LIFT</div>'">
+            </div>
+            <div class="photo">
+                <img src="Captura de tela 2025-10-25 085129.png" alt="Foto Marcelo" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;background:#ddd;color:#666;font-size:24px;\'>👤</div>'">
+            </div>
+            <h1>Marcelo Santos Gonçalves</h1>
+            <p>BRASIL LIFT PESADOS LTDA</p>
+            <p class="cargo">OPERADOR DE GUINDASTE</p>
+        </div>
+
+        <div class="documents-section">
+            <div class="section-title">Documentos</div>
+            <div class="doc-grid">
+                <div class="doc-item">
+                    <div class="doc-name">TOXICOLÓGICO</div>
+                    <div class="doc-validity">Válido até: 14/01/2026</div>
+                </div>
+                <div class="doc-item">
+                    <div class="doc-name">ASO</div>
+                    <div class="doc-validity">Válido até: 23/10/2026</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="trainings-section">
+            <div class="section-title">Treinamentos Obrigatórios</div>
+            
+            <div class="training-item">
+                <div class="training-name">NR-18 - OP.GUINDASTE</div>
+                <div class="training-details">
+                    <span>Válido até: 24/03/2027</span>
+                    <span class="hours">120Hrs</span>
+                </div>
+            </div>
+
+            <div class="training-item">
+                <div class="training-name">NR-11 - OP.GUINDAUTO</div>
+                <div class="training-details">
+                    <span>Válido até: 14/10/2027</span>
+                    <span class="hours">16Hrs</span>
+                </div>
+            </div>
+
+            <div class="training-item">
+                <div class="training-name">NR-12 - SEG. MÁQUINAS</div>
+                <div class="training-details">
+                    <span>Válido até: 15/10/2027</span>
+                    <span class="hours">8Hrs</span>
+                </div>
+            </div>
+
+            <div class="training-item">
+                <div class="training-name">NR-35 - TRABALHO ALTURA</div>
+                <div class="training-details">
+                    <span>Válido até: 18/10/2027</span>
+                    <span class="hours">8Hrs</span>
+                </div>
+            </div>
+
+            <div class="training-item">
+                <div class="training-name">DIREÇÃO DEFENSIVA</div>
+                <div class="training-details">
+                    <span>Válido até: 16/10/2027</span>
+                    <span class="hours">8Hrs</span>
+                </div>
+            </div>
+
+            <div class="training-item">
+                <div class="training-name">NR-17 - ERGONOMIA</div>
+                <div class="training-details">
+                    <span>Válido até: 17/10/2027</span>
+                    <span class="hours">4Hrs</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+        </div>
+    </div>
+</body>
+</html>
